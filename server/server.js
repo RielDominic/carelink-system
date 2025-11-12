@@ -1,12 +1,14 @@
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
-import connectDB from "./config/database.js";
+import { connectDB } from "./config/database.js";
 import authRoutes from "./routes/auth.js";
+import seniorsRoutes from "./routes/seniors.js";
+import caregiversRoutes from "./routes/caregivers.js";
 
 dotenv.config();
 
-// Connect to MongoDB
+// Connect to MySQL
 connectDB();
 
 const app = express();
@@ -22,6 +24,8 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/seniors", seniorsRoutes);
+app.use("/api/caregivers", caregiversRoutes);
 
 // Error handling middleware
 app.use((err, req, res, next) => {

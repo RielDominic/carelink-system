@@ -23,9 +23,13 @@ function Login() {
       localStorage.setItem('token', response.data.token)
       localStorage.setItem('user', JSON.stringify(response.data.user))
       
-      // Redirect to dashboard
+      // Redirect based on role
       console.log('Login successful:', response.data.user)
-      window.location.href = '/dashboard'
+      if (response.data.user.role === 'admin') {
+        window.location.href = '/admin'
+      } else {
+        window.location.href = '/dashboard'
+      }
     } catch (err) {
       setError(err.response?.data?.message || 'Invalid email or password')
       console.error('Login error:', err)

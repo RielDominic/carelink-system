@@ -1,14 +1,28 @@
-import mongoose from 'mongoose';
+import { Sequelize } from 'sequelize';
+
+const sequelize = new Sequelize(
+  process.env.DB_NAME || 'carelink',
+  process.env.DB_USER || 'root',
+  process.env.DB_PASSWORD || '',
+  {
+    host: process.env.DB_HOST || 'localhost',
+    port: process.env.DB_PORT || 3306,
+    dialect: 'mysql',
+    logging: false,
+  }
+);
 
 const connectDB = async () => {
   try {
-    const conn = await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/carelink');
-    console.log(`MongoDB connected: ${conn.connection.host}`);
-    return conn;
+    await sequelize.authenticate();
+    await sequelize.sync({ alter: true });
+    console.log(`MySQL connected: ${process.env.DB_HOST}`);
+    return sequelize;
   } catch (error) {
-    console.error(`Error connecting to MongoDB: ${error.message}`);
+    console.error(`Error connecting to MySQL: ${error.message}`);
     process.exit(1);
   }
 };
 
-export default connectDB;
+export { sequelize, connectDB };
+
