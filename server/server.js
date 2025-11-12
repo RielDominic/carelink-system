@@ -1,7 +1,6 @@
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
-import open from "open";
 import connectDB from "./config/database.js";
 import authRoutes from "./routes/auth.js";
 
@@ -37,5 +36,4 @@ const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
-  open(`http://localhost:${PORT}`);
 });
